@@ -66,7 +66,8 @@ export function setKey(keys, t, v, D, fps) {
  * @returns {P}
  */
 export function resolve(p, t) {
-	const out = { ...p }
+	// loop phase 0…1, for settings that travel a whole pattern step per loop (column drift)
+	const out = { ...p, phase: p.motion.duration > 0 ? t / p.motion.duration : 0 }
 	for (const [key, keys] of Object.entries(p.tracks)) {
 		/** @type {any} */ (out)[key] = valueAt(keys, t, p.motion.duration)
 	}

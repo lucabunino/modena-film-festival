@@ -60,6 +60,7 @@ export const DEFAULTS = {
 	offsetY: 0, // px, vertical start of the rows
 	columns: false, // duplicate the M sideways so neighbours fill past the margins
 	columnGap: 44, // px
+	columnDrift: 0, // whole columns slid sideways per loop (seamless; + right, − left)
 
 	/** @type {Progression[]} consecutive Ms step an axis to `to` over n rows/columns and back */
 	progressions: [],

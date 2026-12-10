@@ -15,14 +15,18 @@ export function layoutMs(p, rFrom, rTo, topOf) {
 	const W = p.width
 	const sH = p.shapeHeight
 	const boxW = W - p.marginLeft - p.marginRight
-	const x0 = p.marginLeft + p.offsetX
+	// with duplicate columns, whole-px positions: columns that touch (gap 0) then share an exact
+	// pixel edge, so no anti-aliased hairline shows between them
+	const step = Math.max(1, Math.round(boxW + p.columnGap))
+	// column drift: slide whole steps per loop, so the loop seam lands on an identical layout
+	const drift = p.columns && p.columnDrift ? p.columnDrift * step * (p.phase ?? 0) : 0
+	const x0 = p.columns ? Math.round(p.marginLeft + p.offsetX + drift) : p.marginLeft + p.offsetX
 
 	// Duplicate columns: enough to cover the canvas, blur and any skew/rotation overhang.
 	const over = Math.hypot(boxW, sH) + 1.75 * p.blur
 	/** @type {[number, number][]} column index, box left x */
 	const cols = [[0, x0]]
 	if (p.columns) {
-		const step = Math.max(1, boxW + p.columnGap)
 		for (let c = -1, x = x0 - step; x + boxW > -over; c--, x -= step) cols.push([c, x])
 		for (let c = 1, x = x0 + step; x < W + over; c++, x += step) cols.push([c, x])
 	}

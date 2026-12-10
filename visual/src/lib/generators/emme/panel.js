@@ -144,6 +144,10 @@ export function createEmmePanel(container, params, hooks) {
 	bind(off, pv, 'offsetY', { min: 0, max: 1200, step: 1 })
 	off.addBinding(params, 'columns', { label: 'Duplicate columns' })
 	when(bind(off, pv, 'columnGap', { min: -300, max: 600, step: 1 }), () => params.columns)
+	when(
+		off.addBinding(params, 'columnDrift', { label: 'Column drift', min: -4, max: 4, step: 1 }),
+		() => params.columns
+	)
 
 	addMotion()
 

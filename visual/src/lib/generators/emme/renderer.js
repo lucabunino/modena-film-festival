@@ -161,8 +161,9 @@ export class EmmeRenderer {
 		if (this.canvas.width !== p.width) this.canvas.width = p.width
 		if (this.canvas.height !== p.height) this.canvas.height = p.height
 		// Only what shapes the tile; motion and dither changes never rebuild it.
-		const { offsetY, dither, motion, tracks, frame, frameColor, marginTop, marginBottom, ...rest } = p
-		const key = JSON.stringify(rest)
+		const { offsetY, dither, motion, tracks, frame, frameColor, marginTop, marginBottom, phase, ...rest } = p
+		// the loop phase only shapes the tile while columns drift
+		const key = JSON.stringify(p.columns && p.columnDrift ? { ...rest, phase } : rest)
 		if (key !== this.tileKey) {
 			this.buildTile(p)
 			this.tileKey = key
