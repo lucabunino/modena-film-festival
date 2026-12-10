@@ -1,0 +1,32 @@
+{
+	"name": "visual",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-vercel": "^6.3.4",
+		"@sveltejs/kit": "^2.70.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"autoprefixer": "^10.6.1",
+		"postcss": "^8.5.28",
+		"sass-embedded": "^1.105.1",
+		"svelte": "^5.57.1",
+		"vite": "^8.3.2"
+	},
+	"dependencies": {
+		"@ffmpeg/core": "^0.12.10",
+		"@ffmpeg/ffmpeg": "^0.12.15",
+		"@ffmpeg/util": "^0.12.2",
+		"fflate": "^0.8.4",
+		"gifenc": "^1.0.3",
+		"mp4-muxer": "^5.2.2",
+		"tweakpane": "^4.0.5",
+		"webm-muxer": "^5.1.4"
+	}
+}

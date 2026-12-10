@@ -1,0 +1,94 @@
+:root {
+	--white: #fff;
+	--black: #111;
+	--lightGray: #e6e6e6;
+	--darkGray: #2a2a2a;
+	--panel: #1b1b1b;
+	--sp-4: 4px;
+	--sp-8: 8px;
+	--sp-12: 12px;
+	--sp-16: 16px;
+	--sp-24: 24px;
+	--transition: 0.2s ease;
+}
+
+// reset.scss strips native controls; this tool needs them back
+input[type='checkbox'],
+input[type='range'] {
+	appearance: auto;
+	accent-color: #ff5c40;
+}
+input[type='checkbox'] {
+	width: 14px;
+	height: 14px;
+}
+select {
+	padding: var(--sp-4) var(--sp-24) var(--sp-4) var(--sp-8);
+	background: var(--darkGray)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23aaa'/%3E%3C/svg%3E")
+		no-repeat right var(--sp-8) center;
+	color: var(--lightGray);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+html,
+body {
+	height: 100%;
+	background: var(--black);
+	color: var(--lightGray);
+	font: 12px/1.4 system-ui, sans-serif;
+	overflow: hidden;
+}
+
+// Tweakpane rows that can be animated: ◇ shows on hover, ◆ stays when tracked
+.has-toggle {
+	position: relative;
+	.tp-lblv_l {
+		transition: padding-left 0.15s ease;
+	}
+	&:hover .tp-lblv_l,
+	&.tracked .tp-lblv_l {
+		padding-left: 14px;
+	}
+}
+.track-toggle {
+	position: absolute;
+	left: 2px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 12px;
+	font-size: 10px;
+	line-height: 1;
+	color: #888;
+	opacity: 0;
+	cursor: pointer;
+	&:hover {
+		color: #fff;
+	}
+	&.on {
+		color: #ff99e1;
+		opacity: 1;
+	}
+}
+.has-toggle:hover .track-toggle {
+	opacity: 1;
+}
+
+// Festival colour swatches under Tweakpane colour controls
+.swatches {
+	display: flex;
+	gap: 3px;
+	margin-top: 4px;
+	button {
+		width: 14px;
+		height: 14px;
+		padding: 0;
+		border: 1px solid rgb(0 0 0 / 0.2);
+		border-radius: 2px;
+		cursor: pointer;
+		&:hover {
+			outline: 1px solid currentColor;
+		}
+	}
+}
