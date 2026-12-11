@@ -304,6 +304,7 @@ export async function getMenu(name = 'main') {
 		`*[_type == "menu" && !(_id in path('drafts.**')) && coalesce(name, "main") == $name][0] {
 			items[] { _key, label, href, openInNewTab, level },
 			socials[] { _key, label, href, openInNewTab },
+			dates,
 			showNewsletter,
 			showTicketsButton,
 			cta { label, href, openInNewTab }

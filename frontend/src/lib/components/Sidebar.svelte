@@ -52,7 +52,7 @@
 					<path d="M23.395 46.998H0V0h23.395v46.998Zm43.605 0h-4.075V0H67v46.998ZM54.301.002l-5.428 46.986L39.38.003H23.395L32.888 47h24.61L62.925.002H54.3Z"/>
 				</g>
 			</svg>
-			<h1 class="wb-24 leading-1">Modena <br>Film Festival</h1>
+			<h1 class="wb-24 leading-1">Modena <br>Film Festival{#if menu?.dates}<br>{menu.dates}{/if}</h1>
 		</a>
 		{#if menu?.cta?.href && menu.showTicketsButton !== false}
 			<a href={menu.cta.href} class="tickets btn-m" target={menu.cta.openInNewTab ? "_blank" : undefined} rel={menu.cta.openInNewTab ? "noopener noreferrer" : undefined}>{menu.cta.label}</a>

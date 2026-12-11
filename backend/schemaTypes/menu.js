@@ -94,6 +94,11 @@ export default {
 			],
 		},
 		{
+			name: 'dates',
+			type: 'string',
+			description: 'Festival dates shown next to the logo (e.g. "7–11.4.2027"). Leave empty to hide them',
+		},
+		{
 			name: 'showNewsletter',
 			title: 'Show newsletter',
 			type: 'boolean',
