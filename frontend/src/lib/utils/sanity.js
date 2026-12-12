@@ -88,6 +88,7 @@ export async function getNewses() {
 			subtitle,
 			abstract,
 			date,
+			"edition": edition->{ title, year },
 			thumbnail{ ${image} }
 		}`
     );

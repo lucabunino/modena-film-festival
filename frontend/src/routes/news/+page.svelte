@@ -8,10 +8,15 @@
 
 	let { data } = $props()
 
-	// year filter, like the Programma filters; kept in the URL (?year=2026), latest year by default
-	const yearOf = (news) => new Date(news.date).getFullYear()
-	const years = $derived([...new Set(data.newses.map(yearOf))].sort((a, b) => b - a))
-	const activeYear = $derived(Number(page.url.searchParams.get('year')) || years[0])
+	// edition filter, like the Programma filters; kept in the URL (?edition=2026), latest edition by default
+	// a news without an edition falls back to the year of its date
+	const yearOf = (news) => news.edition?.year ?? new Date(news.date).getFullYear()
+	const editions = $derived(
+		[...new Map(data.newses.map((news) => [yearOf(news), news.edition?.title ?? String(yearOf(news))])).entries()]
+			.map(([year, title]) => ({ year, title }))
+			.sort((a, b) => b.year - a.year)
+	)
+	const activeYear = $derived(Number(page.url.searchParams.get('edition')) || editions[0]?.year)
 	const newses = $derived(data.newses.filter((news) => yearOf(news) === activeYear))
 </script>
 
@@ -20,9 +25,9 @@
 	<Title subtitles={["Novità, annunci e aggiornamenti dal Festival: ospiti, programma, iniziative e tutto quello che bolle in pentola."]} size="s" />
 	<section id="filters" class="wb-12 wb-10-mb uppercase">
 		<div class="years">
-			<span>Anno: </span>
-			{#each years as year (year)}
-				<a href="?year={year}" data-sveltekit-noscroll data-sveltekit-replacestate class="filter btn-m {activeYear === year ? 'bg-black white' : 'bg-linen'} hover-bg-black">{year}</a>
+			<span>Edizione: </span>
+			{#each editions as edition (edition.year)}
+				<a href="?edition={edition.year}" data-sveltekit-noscroll data-sveltekit-replacestate class="filter btn-m {activeYear === edition.year ? 'bg-black white' : 'bg-linen'} hover-bg-black">{edition.title}</a>
 			{/each}
 		</div>
 	</section>

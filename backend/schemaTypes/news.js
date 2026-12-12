@@ -60,6 +60,14 @@ export default {
 			group: 'News',
 		},
 		{
+			name: 'edition',
+			type: 'reference',
+			to: [{type: 'edition'}],
+			description: 'The Edition this news is about (e.g. the open call for MFF27 belongs to MFF27). The News page is filtered by it',
+			validation: (Rule) => Rule.required(),
+			group: 'News',
+		},
+		{
 			name: 'ctaLabel',
 			title: 'Label',
 			type: 'string',
