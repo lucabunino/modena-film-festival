@@ -492,6 +492,16 @@
 		}, 300)
 	})
 
+	// A share link pasted into an already open tab only changes the hash: no reload, so onMount never sees it.
+	// Apply it here too. Priority is always: share link → last session in this browser → defaults.
+	function onhashchange() {
+		const shared = decodeLink(location.hash)
+		if (!shared) return
+		if (shared.generator && BY_ID[shared.generator]) switchGenerator(shared.generator)
+		setLook(shared, 'Custom')
+		history.replaceState(null, '', location.pathname)
+	}
+
 	onMount(() => {
 		try {
 			const shared = decodeLink(location.hash)
@@ -576,6 +586,7 @@
 
 <svelte:window
 	{onkeydown}
+	{onhashchange}
 	{onpaste}
 	onpointermove={(e) => scrubbing && seek(timeAt(e.clientX))}
 	onpointerup={() => (scrubbing = false)}
